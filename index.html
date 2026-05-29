@@ -1,0 +1,27 @@
+                showFinalSummary();
+            }
+        }
+
+        function showFinalSummary() {
+            const summaryDiv = document.getElementById('final-summary');
+            summaryDiv.style.display = 'block';
+            let msg = "";
+            
+            if (totalCorrect >= 18) {
+                msg = "Excelente aproveitamento! (" + totalCorrect + "/20). Você assimilou perfeitamente os conceitos e está com ótima preparação para os concursos!";
+            } else if (totalCorrect >= 14) {
+                msg = "Muito bom desempenho! (" + totalCorrect + "/20). Você entendeu muito bem os princípios e está no caminho certo. Continue praticando!";
+            } else if (totalCorrect >= 10) {
+                msg = "Bom resultado! (" + totalCorrect + "/20). Você conseguiu acertar metade ou mais das questões. Vale a pena revisar as resoluções com calma.";
+            } else {
+                msg = "Você concluiu o simulado! (" + totalCorrect + "/20). A análise combinatória exige paciência e treino. Reveja as dicas explicativas para fixar o raciocínio.";
+            }
+            
+            document.getElementById('summary-text').innerText = msg;
+            
+            // Rola suavemente até o resumo final
+            summaryDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
